@@ -14,7 +14,7 @@
     {{ end }}
     <div class="social">
       {{ range $p.links }}
-        <a href="{{ .url }}" aria-label="{{ .label }}" title="{{ .label }}">{{ partial "icon.html" .icon }}</a>
+        <a href="{{ .url }}" aria-label="{{ .label }}" title="{{ .label }}"{{ if .text }} class="text-link"{{ end }}>{{ with .text }}{{ . }}{{ else }}{{ partial "icon.html" .icon }}{{ end }}</a>
       {{ end }}
     </div>
   </aside>
